@@ -7,13 +7,13 @@
 
       <q-separator />
 
-      <!-- If not logged in -->
+      <!-- Limitiramo korisnika -->
       <q-card-section v-if="!user" class="text-center text-grey">
         <q-icon name="lock" size="64px" />
         <div class="text-subtitle1 q-mt-md">Please log in to add parts.</div>
       </q-card-section>
 
-      <!-- Logged in form -->
+      <!-- Logged uI -->
       <q-card-section v-else>
         <q-form @submit.prevent="submitPart" class="q-gutter-md">
           <q-input
@@ -43,15 +43,6 @@
             :rules="[(val) => !!val || 'Brand is required']"
           />
 
-          <q-input
-            v-model.number="form.price"
-            label="Price (€)"
-            type="number"
-            outlined
-            dense
-            prefix="€"
-          />
-
           <q-input v-model="form.url" label="Store / Product URL" outlined dense type="url" />
 
           <q-input v-model="form.notes" label="Notes" outlined dense type="textarea" autogrow />
@@ -70,7 +61,8 @@ import { ref, computed, watch, onMounted } from 'vue'
 import axios from 'axios'
 import { LocalStorage } from 'quasar'
 
-// Logged-in user from LocalStorage
+/* User from localstorage
+ */
 const user = ref(LocalStorage.getItem('user') || null)
 
 onMounted(() => {
@@ -152,7 +144,7 @@ const resetForm = () => {
     notes: '',
   }
 }
-
+/* Testiramo ako je osoba ulogirana */
 const submitPart = async () => {
   if (!user.value?.id) {
     alert('You must be logged in.')
@@ -166,7 +158,7 @@ const submitPart = async () => {
 
   try {
     const res = await axios.post('http://localhost:3000/addPart', {
-      user_id: user.value.id, // ✅ real logged-in user id
+      user_id: user.value.id,
       part_name: form.value.name,
       part_category: form.value.category,
       part_brand: form.value.brand,
@@ -178,9 +170,6 @@ const submitPart = async () => {
     if (res.data.success) {
       alert('Part added successfully!')
       resetForm()
-
-      // optional: go to wishlist after adding
-      // router.push('/PCwishlist')
     } else {
       alert('Error adding part')
     }

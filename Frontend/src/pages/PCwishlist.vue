@@ -102,9 +102,7 @@ const parts = ref([])
 
 const user = ref(LocalStorage.getItem('user') || null)
 
-// ----------------------
-// FETCH
-// ----------------------
+/* Fetch */
 const getParts = async () => {
   if (!user.value?.id) {
     parts.value = []
@@ -114,7 +112,7 @@ const getParts = async () => {
   try {
     const res = await axios.get(`http://localhost:3000/myParts/${user.value.id}`)
     parts.value = res.data.map((p) => ({
-      id: p.part_id, // ✅ primary key
+      id: p.part_id,
       name: p.part_name,
       category: p.category_part,
       brand: p.category_brand,
@@ -136,9 +134,7 @@ onMounted(async () => {
   await getParts()
 })
 
-// ----------------------
-// SEARCH FILTER
-// ----------------------
+/* Search filter */
 const filteredWishlist = computed(() => {
   if (!searchQuery.value) return parts.value
   const q = searchQuery.value.toLowerCase()
@@ -152,9 +148,7 @@ const filteredWishlist = computed(() => {
   )
 })
 
-// ----------------------
-// DELETE
-// ----------------------
+/* Del */
 const removePart = async (partId) => {
   if (!user.value) return
 
@@ -167,9 +161,7 @@ const removePart = async (partId) => {
   }
 }
 
-// ----------------------
-// UPDATE (dialog)
-// ----------------------
+/* Dialouge for update */
 const showUpdate = ref(false)
 const savingUpdate = ref(false)
 const editingId = ref(null)
@@ -213,7 +205,7 @@ const saveUpdate = async () => {
       notes: editForm.value.notes,
     })
 
-    // ✅ instantly update in UI (no refresh needed)
+    /* Ui update instant */
     const idx = parts.value.findIndex((p) => p.id === editingId.value)
     if (idx !== -1) {
       parts.value[idx] = {

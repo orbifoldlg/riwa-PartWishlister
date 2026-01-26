@@ -13,10 +13,9 @@ router.post('/register', async (req, res) => {
   }
 
   try {
-    // Hash the password
     const hashedPassword = await bcrypt.hash(password, 10)
 
-    // Insert into your table `useri` (with columns `username` and `password`)
+    // INSERT FOR USERI
     await db.query('INSERT INTO useri (username, password) VALUES (?, ?)', [
       username,
       hashedPassword,

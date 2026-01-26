@@ -69,7 +69,7 @@
       <router-view />
     </q-page-container>
 
-    <!-- LOGIN POPUP -->
+    <!-- LOGIN -->
     <q-dialog v-model="showLogin">
       <q-card style="width: 350px">
         <q-card-section class="text-h6">Login</q-card-section>
@@ -86,7 +86,7 @@
       </q-card>
     </q-dialog>
 
-    <!-- REGISTER POPUP -->
+    <!-- REGISTER -->
     <q-dialog v-model="showRegister">
       <q-card style="width: 350px">
         <q-card-section class="text-h6">Register</q-card-section>
@@ -120,31 +120,23 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-// Drawer state
 const drawerOpen = ref(false)
 
-// Popup states
 const showLogin = ref(false)
 const showRegister = ref(false)
 
-// Login form
 const username = ref('')
 const password = ref('')
 const loading = ref(false)
 
-// Register form
 const regUsername = ref('')
 const regPassword = ref('')
 const regConfirm = ref('')
 const regLoading = ref(false)
 
-// Auth state (shared via LocalStorage)
 const loggedUser = ref(LocalStorage.getItem('user') || null)
 const isLoggedIn = ref(!!loggedUser.value)
 
-// ----------------------
-// LOGIN
-// ----------------------
 const login = async () => {
   if (!username.value || !password.value) {
     alert('Enter username and password!')
@@ -181,9 +173,6 @@ const login = async () => {
   }
 }
 
-// ----------------------
-// REGISTER
-// ----------------------
 const register = async () => {
   if (!regUsername.value || !regPassword.value || !regConfirm.value) {
     alert('Fill all fields!')
@@ -214,17 +203,14 @@ const register = async () => {
   }
 }
 
-// ----------------------
-// LOGOUT
-// ----------------------
+/* LOGOUT */
 const logout = () => {
   isLoggedIn.value = false
   loggedUser.value = null
 
-  // ✅ Clear persisted user
   LocalStorage.remove('user')
 
   alert('Logged out')
-  router.push('/') // ✅ clean routing (no full reload)
+  router.push('/')
 }
 </script>

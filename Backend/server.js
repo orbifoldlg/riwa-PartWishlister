@@ -5,12 +5,11 @@ const cors = require("cors");
 
 const app = express();
 const port = 3000;
-
-// CORs
+/* Cors */
 app.use(cors({ origin: "http://localhost:9000" }));
 app.use(bodyParser.json());
 
-// Connect to MySQL
+/* SQL CONNECT */
 const db = mysql.createConnection({
   host: "student.veleri.hr",
   user: "rsersic",
@@ -23,7 +22,7 @@ db.connect((err) => {
   console.log("Connected to MySQL database");
 });
 
-//register
+/* Register */
 app.post("/register", (req, res) => {
   const { username, password } = req.body;
   if (!username || !password) return res.status(400).send("Missing fields");
@@ -38,8 +37,7 @@ app.post("/register", (req, res) => {
   });
 });
 
-// login
-
+/* login */
 app.post("/login", (req, res) => {
   const { username, password } = req.body;
   if (!username || !password) return res.status(400).send("Missing fields");
@@ -50,7 +48,7 @@ app.post("/login", (req, res) => {
     if (results.length === 0)
       return res.status(401).send("Invalid credentials");
 
-    // ID i username
+    /* Id i username */
     res.send({
       success: true,
       user: { id: results[0].id_user, username: results[0].username },
@@ -58,7 +56,7 @@ app.post("/login", (req, res) => {
   });
 });
 
-// Da dodajemo u wishlistu
+/* Dodajemo u wishlistu */
 app.post("/addPart", (req, res) => {
   const {
     user_id,
@@ -92,7 +90,7 @@ app.post("/addPart", (req, res) => {
   );
 });
 
-// myParts je za specificnog usera
+/* myparts za specificnog usera */
 app.get("/myParts/:userId", (req, res) => {
   const userId = req.params.userId;
   const query = "SELECT * FROM part_wishlist WHERE user_id = ?";
