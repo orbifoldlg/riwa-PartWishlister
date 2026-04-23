@@ -13,7 +13,7 @@
         <div class="text-subtitle1 q-mt-md">Please log in to add parts.</div>
       </q-card-section>
 
-      <!-- Logged uI -->
+      <!-- loginm-->
       <q-card-section v-else>
         <q-form @submit.prevent="submitPart" class="q-gutter-md">
           <q-input
@@ -67,7 +67,7 @@ const user = ref(LocalStorage.getItem('user') || null)
 
 onMounted(() => {
   if (!user.value) {
-    // optional redirect (or just show lock message)
+
     // router.push('/')
   }
 })

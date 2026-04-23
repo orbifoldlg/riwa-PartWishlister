@@ -5,11 +5,11 @@ const cors = require("cors");
 
 const app = express();
 const port = 3000;
-/* Cors */
-app.use(cors({ origin: "http://localhost:9000" }));
+
+app.use(cors());
 app.use(bodyParser.json());
 
-/* SQL CONNECT */
+/* za konektirat se */
 const db = mysql.createConnection({
   host: "student.veleri.hr",
   user: "rsersic",
@@ -63,30 +63,37 @@ app.post("/addPart", (req, res) => {
     part_name,
     part_category,
     part_brand,
-    part_price,
     part_url,
-    part_notes,
+    part_notes
   } = req.body;
-
-  if (!user_id || !part_name)
-    return res.status(400).send({ success: false, message: "Missing fields" });
 
   const query = `
     INSERT INTO part_wishlist
-      (user_id, part_name, category_part, category_brand, product_url, notes)
+    (user_id, part_name, category_part, category_brand, product_url, notes)
     VALUES (?, ?, ?, ?, ?, ?)
   `;
 
   db.query(
     query,
-    [user_id, part_name, part_category, part_brand, part_url, part_notes],
+    [
+      user_id,
+      part_name,
+      part_category,
+      part_brand,
+      part_url,
+      part_notes
+    ],
     (err, result) => {
       if (err) {
-        console.error("DB ERROR:", err);
-        return res.status(500).send({ success: false, message: err.message });
+        console.error(err);
+        return res.status(500).send(err);
       }
-      res.send({ success: true, partId: result.insertId });
-    },
+
+      res.send({
+        success: true,
+        partId: result.insertId
+      });
+    }
   );
 });
 

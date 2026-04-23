@@ -5,13 +5,13 @@
         <div class="column full-width q-gutter-lg">
           <div class="text-h4 text-center iceberg-regular">My PC Wishlist</div>
 
-          <!-- If not logged in -->
+          <!-- Nije ulogiran -->
           <div v-if="!user" class="text-center text-grey q-mt-xl">
             <q-icon name="lock" size="64px" />
             <div class="text-subtitle1 q-mt-md">Please log in to see your wishlist.</div>
           </div>
 
-          <!-- Logged in UI -->
+          <!-- Ulogiran -->
           <template v-else>
             <q-input
               v-model="searchQuery"
@@ -43,7 +43,7 @@
                       target="_blank"
                     />
 
-                    <!-- ✅ Update button replaces price -->
+
                     <q-btn icon="edit" round flat color="primary" @click="openUpdateDialog(part)" />
 
                     <q-btn icon="delete" round flat color="negative" @click="removePart(part.id)" />
@@ -61,7 +61,7 @@
       </q-card-section>
     </q-card>
 
-    <!-- ✅ UPDATE DIALOG -->
+
     <q-dialog v-model="showUpdate">
       <q-card style="width: 500px; max-width: 95vw">
         <q-card-section class="row items-center justify-between">
@@ -102,7 +102,7 @@ const parts = ref([])
 
 const user = ref(LocalStorage.getItem('user') || null)
 
-/* Fetch */
+/* getparts */
 const getParts = async () => {
   if (!user.value?.id) {
     parts.value = []
@@ -134,7 +134,7 @@ onMounted(async () => {
   await getParts()
 })
 
-/* Search filter */
+/* filter */
 const filteredWishlist = computed(() => {
   if (!searchQuery.value) return parts.value
   const q = searchQuery.value.toLowerCase()
@@ -153,15 +153,20 @@ const removePart = async (partId) => {
   if (!user.value) return
 
   try {
-    await axios.delete(`http://localhost:3000/wishlist/${partId}`)
-    parts.value = parts.value.filter((p) => p.id !== partId)
+    await axios.delete(
+      `http://localhost:3000/wishlist/${partId}/${user.value.id}`
+    )
+    parts.value = parts.value.filter(
+      p => p.id !== partId
+    )
   } catch (err) {
     console.error(err)
     alert(err.response?.data || 'Failed to delete part')
   }
 }
 
-/* Dialouge for update */
+
+/* Updatee*/
 const showUpdate = ref(false)
 const savingUpdate = ref(false)
 const editingId = ref(null)
@@ -205,7 +210,7 @@ const saveUpdate = async () => {
       notes: editForm.value.notes,
     })
 
-    /* Ui update instant */
+
     const idx = parts.value.findIndex((p) => p.id === editingId.value)
     if (idx !== -1) {
       parts.value[idx] = {
