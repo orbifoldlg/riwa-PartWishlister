@@ -1,0 +1,1 @@
+import{a as r}from"./index-B9ygI19o.js";const o=r.create({baseURL:"http://localhost:3000"});o.interceptors.request.use(t=>{const e=localStorage.getItem("token");return e&&(t.headers.Authorization=`Bearer ${e}`),t});const s=({app:t})=>{t.config.globalProperties.$api=o};export{o as api,s as default};
